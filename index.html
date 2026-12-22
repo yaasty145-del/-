@@ -696,6 +696,21 @@ document.getElementById('contactForm').addEventListener('submit', (e) => {
 
 // ==================== ЗАГРУЗКА ПРАВОК ====================
 loadEdits();
+  // Мобильное меню
+      const burgerBtn = document.getElementById('burgerBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (burgerBtn && mobileMenu) {
+        burgerBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('open');
+          burgerBtn.classList.toggle('active');
+        });
+        mobileMenu.querySelectorAll('a').forEach(a => {
+          a.addEventListener('click', () => {
+            mobileMenu.classList.remove('open');
+            burgerBtn.classList.remove('active');
+          });
+        });
+      }
 </script>
 </body>
 </html>
